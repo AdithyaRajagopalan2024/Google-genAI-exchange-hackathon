@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulSense AI - Your Personal Wellness Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/themes/df-messenger-default.css">
+    
+    <style>
+        :root {
+            --calm-blue: #79a3b1;
+            --calm-green: #d0e8e0;
+            --light-gray: #f0f4f8;
+            --dark-text: #333;
+            --light-text: #555;
+            --font-stack: 'Open Sans', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-stack);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            transition: background-image 0.5s ease-in-out;
+        }
+
+        .content-container {
+            max-width: 600px;
+            padding: 2rem;
+            text-align: center;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--calm-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: #b76e79;
+            color: #b76e79;
+            padding: 1rem;
+            border: 1px solid #b76e79;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        df-messenger {
+            z-index: 999;
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            --df-messenger-button-titlebar-color: var(--calm-blue);
+            --df-messenger-chat-background-color: var(--light-gray);
+            --df-messenger-bot-message: var(--calm-green);
+            --df-messenger-user-message: var(--calm-blue);
+            --df-messenger-font-family: var(--font-stack);
+            --df-messenger-message-bot-background: #fff;
+            --df-messenger-message-user-background: #d0e8e0;
+        }
+    </style>
+    <style>
+        df-messenger {
+            z-index: 999;
+            position: fixed;
+            --df-messenger-font-color: #000;
+            --df-messenger-font-family: Google Sans;
+            --df-messenger-chat-background: #f3f6fc;
+            --df-messenger-message-user-background: #d3e3fd;
+            --df-messenger-message-bot-background: #fff;
+            bottom: 16px;
+            right: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="content-container">
+        <div class="header-content">
+            <h1>SoulSense AI</h1>
+            <p>Your AI companion for emotional support and self-care. It's a safe space to explore your feelings on your wellness journey.</p>
+            <p class="disclaimer">
+                **Disclaimer:** SoulSense AI is for informational and emotional support purposes only and is not a substitute for professional mental health care. Please seek advice from a qualified healthcare provider for any questions you may have regarding a medical or mental health condition.
+            </p>
+            <p>Click the chat bubble in the bottom right corner to start your conversation.</p>
+        </div>
+    </main>
+
+    <link rel="stylesheet" href="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/themes/df-messenger-default.css">
+    <df-messenger location="us-central1" project-id="project-soulsense" agent-id="9f67c7a4-1ed1-4eca-9d50-3332acace6f2" language-code="en"
+        max-query-length="-1">
+        <df-messenger-chat-bubble chat-title="SoulSense AI"></df-messenger-chat-bubble>
+    </df-messenger>
+
+    <script src="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/df-messenger.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dfMessenger = document.querySelector('df-messenger');
+            const mainContent = document.querySelector('.content-container');
+
+            dfMessenger.addEventListener('df-chat-open-changed', (event) => {
+                if (event.detail.isOpen) {
+                    mainContent.style.opacity = '0';
+                    mainContent.style.transform = 'scale(0.95)';
+                } else {
+                    mainContent.style.opacity = '1';
+                    mainContent.style.transform = 'scale(1)';
+                }
+            });
+
+            
+            dfMessenger.addEventListener('df-response-received', (event) => {
+                const intentName = event.detail.response.queryResult.intent.displayName;
+                const body = document.body;
+
+                if (intentName === 'Stress-Relief') {
+                    body.style.backgroundImage = 'linear-gradient(135deg, #c7e5e3 0%, #a4d2c7 100%)';
+                    console.log('Bot is providing stress relief techniques. Website background changed.');
+                } else if (intentName === 'Positive-Affirmations') {
+                    body.style.backgroundImage = 'linear-gradient(135deg, #fce5d4 0%, #fbd8b9 100%)';
+                    console.log('Bot is providing affirmations. Website background changed.');
+                } else {
+                    
+                    body.style.backgroundImage = 'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)';
+                }
+            });
+        });
+    </script>
+
+    <style>
+        df-messenger {
+            z-index: 999;
+            position: fixed;
+            --df-messenger-font-color: #000;
+            --df-messenger-font-family: Google Sans;
+            --df-messenger-chat-background: #f3f6fc;
+            --df-messenger-message-user-background: #d3e3fd;
+            --df-messenger-message-bot-background: #fff;
+            bottom: 16px;
+            right: 16px;
+        }
+    </style>
+</body>
+</html>
